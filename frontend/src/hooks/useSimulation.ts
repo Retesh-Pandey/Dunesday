@@ -87,6 +87,7 @@ export function useSimulation(enabled = true) {
     reset: (seed = 42) => runAction(() => api.reset(seed)),
     setSpeed: (speed: number) => runAction(() => api.setSpeed(speed)),
     startDemo: () => runAction(api.startDemo),
+    stopDemo: () => runAction(api.stopDemo),
     triggerScenario: (scenario: string) => runAction(() => api.triggerScenario(scenario)),
     reviewTx: async (id: string, decision: 'approved' | 'rejected' | 'reviewed') => {
       await api.reviewTransaction(id, decision);

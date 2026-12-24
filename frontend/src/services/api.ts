@@ -57,6 +57,7 @@ export const api = {
       body: JSON.stringify({ speed }),
     }),
   startDemo: () => requestJson<SimulationState>('/api/demo/start', { method: 'POST' }),
+  stopDemo: () => requestJson<SimulationState>('/api/demo/stop', { method: 'POST' }),
   triggerScenario: (scenario: string) =>
     requestJson<SimulationState>(`/api/scenarios/${scenario}`, { method: 'POST' }),
   reviewTransaction: (id: string, decision: 'approved' | 'rejected' | 'reviewed') =>

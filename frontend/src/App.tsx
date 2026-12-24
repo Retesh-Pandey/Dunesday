@@ -116,6 +116,7 @@ export default function App() {
     reset,
     setSpeed,
     startDemo,
+    stopDemo,
     triggerScenario,
     reviewTx,
   } = useSimulation(Boolean(sessionUser));
@@ -224,6 +225,7 @@ export default function App() {
                     onStep={step}
                     onTriggerScenario={triggerScenario}
                     onStartDemo={startDemo}
+                    onStopDemo={stopDemo}
                   />
                 }
               />

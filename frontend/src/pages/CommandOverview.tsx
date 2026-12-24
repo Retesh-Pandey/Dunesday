@@ -8,7 +8,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { Flame, PlayCircle, ShieldAlert, Sparkles, StepForward, Waves, Zap } from 'lucide-react';
+import { Flame, PlayCircle, ShieldAlert, Sparkles, StepForward, StopCircle, Waves, Zap } from 'lucide-react';
 import DecisionFeed from '../components/DecisionFeed';
 import DesertMap from '../components/DesertMap';
 import KpiBar from '../components/KpiBar';
@@ -20,6 +20,7 @@ interface CommandOverviewProps {
   onStep: () => void;
   onTriggerScenario: (scenario: string) => void;
   onStartDemo: () => void;
+  onStopDemo: () => void;
 }
 
 export default function CommandOverview({
@@ -28,6 +29,7 @@ export default function CommandOverview({
   onStep,
   onTriggerScenario,
   onStartDemo,
+  onStopDemo,
 }: CommandOverviewProps) {
   return (
     <div className="space-y-4">
@@ -121,14 +123,25 @@ export default function CommandOverview({
               <StepForward className="w-3.5 h-3.5 text-[#38BDF8]" />
               <span>Advance +1 Tick</span>
             </button>
-            <button
-              type="button"
-              onClick={onStartDemo}
-              className="cmd-btn w-full py-2.5 px-3 text-xs bg-[#D9A441] text-[#0B0E11] border-[#D9A441] inline-flex items-center justify-center gap-2"
-            >
-              <PlayCircle className="w-4 h-4" />
-              <span>{state.demo_active ? `Demo Active (T+${state.tick})` : 'Run Guided Demo'}</span>
-            </button>
+            {state.demo_active ? (
+              <button
+                type="button"
+                onClick={onStopDemo}
+                className="cmd-btn w-full py-2.5 px-3 text-xs bg-[#EF4444]/15 text-[#EF4444] border-[#EF4444] inline-flex items-center justify-center gap-2"
+              >
+                <StopCircle className="w-4 h-4" />
+                <span>Stop Guided Demo (T+{state.tick})</span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={onStartDemo}
+                className="cmd-btn w-full py-2.5 px-3 text-xs bg-[#D9A441] text-[#0B0E11] border-[#D9A441] inline-flex items-center justify-center gap-2"
+              >
+                <PlayCircle className="w-4 h-4" />
+                <span>Run Guided Demo</span>
+              </button>
+            )}
           </div>
         </div>
 

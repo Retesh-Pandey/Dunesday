@@ -110,6 +110,15 @@ async def start_demo_mode():
     return sim_engine.get_state()
 
 
+@router.post("/api/demo/stop", response_model=SimulationState)
+async def stop_demo_mode():
+    sim_engine.demo_active = False
+    sim_engine.running = False
+    sim_engine.speed = 1
+    await broadcast_state()
+    return sim_engine.get_state()
+
+
 @router.post("/api/scenarios/{scenario}", response_model=SimulationState)
 async def trigger_scenario(scenario: str):
     valid = {"worm_surge", "water_crisis", "spice_discovery", "suspicious_transfer", "compound_crisis"}
