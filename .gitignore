@@ -1,0 +1,16 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.vite/
+backend/.venv/
+backend/.env
+**/.env
+**/.env.*
+!**/.env.example
+backend/*.db
+backend/*.db-shm
+backend/*.db-wal
+__pycache__/
+**/.pytest_cache/
+*.py[cod]
+_legacy_backup/
