@@ -14,9 +14,9 @@
   --map-route: #94cbd0;
   --map-route-alert: #f5a35f;
   --map-safe: #a6d88c;
-  --map-risk-high: rgba(255, 101, 91, 0.48);
-  --map-risk-medium: rgba(255, 171, 83, 0.4);
-  --map-risk-low: rgba(166, 216, 140, 0.18);
+  --map-risk-high: rgba(255, 91, 79, 0.66);
+  --map-risk-medium: rgba(255, 157, 61, 0.56);
+  --map-risk-low: rgba(117, 186, 91, 0.36);
   --cylinder-rim: rgba(17, 13, 22, 0.42);
 }
 
@@ -71,9 +71,9 @@ html[data-theme='light'] {
   --map-route: #67405a;
   --map-route-alert: #e58136;
   --map-safe: #648d38;
-  --map-risk-high: rgba(112, 35, 61, 0.48);
-  --map-risk-medium: rgba(229, 129, 54, 0.4);
-  --map-risk-low: rgba(101, 146, 57, 0.2);
+  --map-risk-high: rgba(181, 53, 69, 0.68);
+  --map-risk-medium: rgba(209, 111, 43, 0.58);
+  --map-risk-low: rgba(103, 150, 58, 0.4);
   --cylinder-rim: rgba(81, 35, 59, 0.3);
 }
 

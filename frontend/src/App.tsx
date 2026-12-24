@@ -10,6 +10,7 @@ import ResourceManagement from './pages/ResourceManagement';
 import StrategyLab from './pages/StrategyLab';
 import ThreatIntelligence from './pages/ThreatIntelligence';
 import TransactionMonitor from './pages/TransactionMonitor';
+import Help from './pages/Help';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Command Overview' },
@@ -18,6 +19,7 @@ const NAV_ITEMS = [
   { to: '/transactions', label: 'Transaction Monitor' },
   { to: '/strategy', label: 'Strategy Lab' },
   { to: '/decisions', label: 'Decision History' },
+  { to: '/help', label: 'Help & How to Play' },
 ];
 
 export default function App() {
@@ -110,7 +112,6 @@ export default function App() {
     state,
     loading,
     error,
-    wsConnected,
     start,
     pause,
     step,
@@ -143,21 +144,6 @@ export default function App() {
 
             {/* Status, Clock, Start/Pause, Reset */}
             <div className="flex flex-wrap items-center gap-2.5">
-              <div className="px-2.5 py-1.5 bg-[#0B0E11] border border-[#293038] text-[11px] font-mono flex items-center gap-2">
-                <span
-                  className={`w-2 h-2 rounded-full ${
-                    state?.running ? 'bg-[#22C55E]' : 'bg-[#F59E0B]'
-                  }`}
-                />
-                <span>{state?.running ? 'RUNNING' : 'PAUSED'}</span>
-                <span className="text-[#9CA3AF]">|</span>
-                <span className="text-[#38BDF8]">T+{state?.tick ?? 0}</span>
-                <span className="text-[#9CA3AF]">|</span>
-                <span className={wsConnected ? 'text-[#22C55E]' : 'text-[#9CA3AF]'}>
-                  {wsConnected ? 'WS LIVE' : 'POLL'}
-                </span>
-              </div>
-
               <button
                 type="button"
                 onClick={state?.running ? pause : start}
@@ -251,6 +237,7 @@ export default function App() {
               />
               <Route path="/strategy" element={<StrategyLab />} />
               <Route path="/decisions" element={<DecisionHistory state={state} />} />
+              <Route path="/help" element={<Help />} />
             </Routes>
           )}
         </main>

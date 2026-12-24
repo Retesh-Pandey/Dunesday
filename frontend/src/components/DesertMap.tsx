@@ -20,7 +20,7 @@ const TERRAIN_FILL: Record<SectorCell['terrain'], string> = {
 function riskOverlayColor(score: number): string {
   if (score >= 80) return 'var(--map-risk-high)';
   if (score >= 60) return 'var(--map-risk-medium)';
-  if (score >= 30) return 'rgba(217, 164, 65, 0.20)';
+  if (score >= 30) return 'rgba(217, 164, 65, 0.34)';
   return 'var(--map-risk-low)';
 }
 
@@ -58,6 +58,8 @@ export default function DesertMap({ state }: DesertMapProps) {
           <button
             type="button"
             onClick={() => setShowHeatmap((v) => !v)}
+            aria-pressed={showHeatmap}
+            title="Show or hide the risk colors. This does not change simulation decisions or routes."
             className={`cmd-btn px-2.5 py-1 text-[11px] inline-flex items-center gap-1.5 ${
               showHeatmap ? 'cmd-btn-active' : 'bg-[#0B0E11] text-[#E5E7EB]'
             }`}
@@ -68,6 +70,8 @@ export default function DesertMap({ state }: DesertMapProps) {
           <button
             type="button"
             onClick={() => setShowRoutes((v) => !v)}
+            aria-pressed={showRoutes}
+            title="Show or hide route lines. Route planning continues while hidden."
             className={`cmd-btn px-2.5 py-1 text-[11px] inline-flex items-center gap-1.5 ${
               showRoutes ? 'cmd-btn-active' : 'bg-[#0B0E11] text-[#E5E7EB]'
             }`}
@@ -76,6 +80,15 @@ export default function DesertMap({ state }: DesertMapProps) {
             <span>A* Routes</span>
           </button>
         </div>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px] font-mono text-[#9CA3AF]" aria-label="Risk heatmap legend">
+        <span className="uppercase tracking-wide text-[#E5E7EB]">Risk display {showHeatmap ? 'ON' : 'OFF'}:</span>
+        <span className="inline-flex items-center gap-1"><i className="w-3 h-3 rounded-sm bg-[#79b86b] border border-[#293038]" />Low 0–29</span>
+        <span className="inline-flex items-center gap-1"><i className="w-3 h-3 rounded-sm bg-[#d9a441] border border-[#293038]" />Elevated 30–59</span>
+        <span className="inline-flex items-center gap-1"><i className="w-3 h-3 rounded-sm bg-[#f08a42] border border-[#293038]" />High 60–79</span>
+        <span className="inline-flex items-center gap-1"><i className="w-3 h-3 rounded-sm bg-[#ef625b] border border-[#293038]" />Critical 80+</span>
+        <span className="basis-full">Display only. Risk-aware routing keeps running when the overlay is hidden.</span>
       </div>
 
       {/* SVG Map */}
