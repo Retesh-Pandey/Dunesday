@@ -32,26 +32,27 @@ const sections = [
 export default function Help({ onClose }: { onClose: () => void }) {
   return (
     <div className="fixed inset-0 z-[70] bg-black/60 p-3 sm:p-6 flex items-center justify-center" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
-      <div role="dialog" aria-modal="true" aria-labelledby="help-title" className="w-full max-w-4xl max-h-[90vh] overflow-y-auto space-y-4 bg-[#0B0E11] border-2 border-[#D9A441] rounded-[3px] p-3 sm:p-5 shadow-2xl">
-      <section className="bg-[#14191E] border-2 border-[#293038] rounded-[3px] p-5 sm:p-6">
+      <div role="dialog" aria-modal="true" aria-labelledby="help-title" className="w-[92vw] sm:w-[min(50vw,680px)] max-h-[65vh] overflow-hidden flex flex-col bg-[#0B0E11] border-2 border-[#D9A441] rounded-[3px] shadow-2xl">
+      <section className="shrink-0 bg-[#14191E] border-b-2 border-[#D9A441] p-4 sm:p-5">
         <div className="flex items-start gap-3">
           <CircleHelp className="w-6 h-6 text-[#D9A441] shrink-0 mt-0.5" />
           <div className="flex-1">
             <div className="flex justify-between items-start gap-3">
-              <h1 id="help-title" className="font-display text-2xl font-bold uppercase tracking-wide">Help &amp; How to Play</h1>
+              <h1 id="help-title" className="font-display text-lg sm:text-xl font-bold uppercase tracking-wide">Help &amp; How to Play</h1>
               <button type="button" onClick={onClose} aria-label="Close help" title="Close help" className="cmd-btn px-2 py-1 text-[#E5E7EB]"><X className="w-4 h-4" /></button>
             </div>
-            <p className="text-sm text-[#9CA3AF] mt-2 max-w-3xl leading-relaxed">
+            <p className="text-xs text-[#9CA3AF] mt-2 max-w-3xl leading-relaxed">
               Sietch Command is a live Arrakis colony operations simulation. Guide harvesters to spice, protect water reserves, react to worm threats, and review suspicious ledger activity. There is no fixed win screen or final tick: a run continues until you pause or reset it. Use the dashboards to judge how well the colony is balancing extraction, safety, and survival.
             </p>
           </div>
         </div>
       </section>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div className="overflow-y-auto overscroll-contain p-3 sm:p-4 space-y-3">
+      <div className="grid grid-cols-1 gap-3">
         {sections.map(({ icon: Icon, title, body }) => (
-          <section key={title} className="bg-[#14191E] border-2 border-[#293038] rounded-[3px] p-5">
-            <h2 className="font-display text-base font-bold uppercase tracking-wide inline-flex items-center gap-2">
+          <section key={title} className="bg-[#14191E] border-2 border-[#293038] rounded-[3px] p-4">
+            <h2 className="font-display text-sm font-bold uppercase tracking-wide inline-flex items-center gap-2">
               <Icon className="w-4 h-4 text-[#D9A441]" />{title}
             </h2>
             <p className="text-xs text-[#9CA3AF] leading-relaxed mt-3">{body}</p>
@@ -59,8 +60,8 @@ export default function Help({ onClose }: { onClose: () => void }) {
         ))}
       </div>
 
-      <section className="bg-[#14191E] border-2 border-[#293038] rounded-[3px] p-5">
-        <h2 className="font-display text-base font-bold uppercase tracking-wide">A practical first run</h2>
+      <section className="bg-[#14191E] border-2 border-[#293038] rounded-[3px] p-4">
+        <h2 className="font-display text-sm font-bold uppercase tracking-wide">A practical first run</h2>
         <ol className="list-decimal list-inside text-xs text-[#9CA3AF] leading-7 mt-2">
           <li>Open Command Overview and start the simulation or run the guided demo.</li>
           <li>Turn on Risk Heatmap and A* Routes, then inspect a high-risk sector and a harvester.</li>
@@ -70,6 +71,7 @@ export default function Help({ onClose }: { onClose: () => void }) {
           <li>Use Strategy Lab to compare outcomes, then reset to begin another run.</li>
         </ol>
       </section>
+      </div>
       </div>
     </div>
   );
