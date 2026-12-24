@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { BrowserRouter, NavLink, Route, Routes } from 'react-router-dom';
-import { LogOut, Moon, Pause, Play, RotateCcw, Shield, Sun } from 'lucide-react';
+import { LogOut, Moon, Pause, Play, RotateCcw, Sun } from 'lucide-react';
 import { useSimulation } from './hooks/useSimulation';
 import LoginScreen from './components/LoginScreen';
 import { api } from './services/api';
@@ -133,17 +133,11 @@ export default function App() {
           <div className="max-w-[1480px] mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
             {/* Logo & Colony ID */}
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 bg-[#0B0E11] border-2 border-[#D9A441] flex items-center justify-center">
-                <Shield className="w-5 h-5 text-[#D9A441]" />
-              </div>
-              <div>
-                <div className="font-display text-lg font-bold tracking-wider uppercase leading-none text-[#E5E7EB]">
-                  SIETCH COMMAND
-                </div>
-                <div className="text-[10px] font-mono tracking-widest text-[#D9A441] mt-0.5">
-                  ARRAKIS / COLONY 01
-                </div>
-              </div>
+              <img
+                src={theme === 'light' ? '/sietch-command-logo-light.svg' : '/sietch-command-logo-dark.svg'}
+                alt="Sietch Command — Arrakis, Colony 01"
+                className="h-[52px] sm:h-[56px] w-auto max-w-[78vw] object-contain"
+              />
             </div>
 
             {/* Status, Clock, Start/Pause, Reset */}
