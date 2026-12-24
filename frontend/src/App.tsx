@@ -65,6 +65,7 @@ export default function App() {
         panel.style.setProperty('--cylinder-tilt', `${angle.toFixed(2)}deg`);
         panel.style.setProperty('--cylinder-depth', `${(Math.abs(angle) * 0.9).toFixed(1)}px`);
         panel.style.setProperty('--cylinder-scale', (1 - Math.abs(position) * 0.012).toFixed(3));
+        panel.style.setProperty('--cylinder-shine', (Math.abs(position) * 0.055).toFixed(3));
         panel.classList.add('cylinder-panel');
       });
     };

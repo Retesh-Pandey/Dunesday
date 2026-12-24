@@ -239,16 +239,32 @@ html[data-theme='dark'] .login-divider small { color: #c7bac2; }
 html[data-theme='dark'] .google-fallback { background: #f8f3e8 !important; color: #392837 !important; }
 
 .cylinder-panel {
-  transform: perspective(1150px) rotateX(var(--cylinder-tilt, 0deg)) translateZ(var(--cylinder-depth, 0px)) scale(var(--cylinder-scale, 1));
+  position: relative;
+  isolation: isolate;
+}
+
+.cylinder-panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: inherit;
+  border: 1px solid color-mix(in srgb, var(--cylinder-rim) 72%, transparent);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 222, 177, var(--cylinder-shine, 0)) 0%,
+    transparent 46%,
+    rgba(20, 14, 24, 0.045) 100%
+  );
+  box-shadow: 0 calc(4px + var(--cylinder-depth, 0px)) 0 var(--cylinder-rim), inset 0 1px 0 rgba(255, 239, 208, 0.12);
+  transform: perspective(1150px) rotateX(var(--cylinder-tilt, 0deg)) scaleY(var(--cylinder-scale, 1));
   transform-origin: center center;
-  transform-style: preserve-3d;
-  backface-visibility: hidden;
+  pointer-events: none;
   will-change: transform;
-  box-shadow: 0 calc(4px + var(--cylinder-depth, 0px)) 0 var(--cylinder-rim), 0 18px 34px rgba(14, 12, 17, 0.18) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cylinder-panel {
+  .cylinder-panel::after {
     transform: none !important;
     will-change: auto;
   }
