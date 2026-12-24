@@ -1,5 +1,5 @@
 import React from 'react';
-import { BookOpen, CircleHelp, Compass, Gauge, Layers, ShieldAlert } from 'lucide-react';
+import { BookOpen, CircleHelp, Compass, Gauge, Layers, ShieldAlert, X } from 'lucide-react';
 
 const sections = [
   {
@@ -29,14 +29,18 @@ const sections = [
   },
 ];
 
-export default function Help() {
+export default function Help({ onClose }: { onClose: () => void }) {
   return (
-    <div className="space-y-5">
+    <div className="fixed inset-0 z-[70] bg-black/60 p-3 sm:p-6 flex items-center justify-center" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+      <div role="dialog" aria-modal="true" aria-labelledby="help-title" className="w-full max-w-4xl max-h-[90vh] overflow-y-auto space-y-4 bg-[#0B0E11] border-2 border-[#D9A441] rounded-[3px] p-3 sm:p-5 shadow-2xl">
       <section className="bg-[#14191E] border-2 border-[#293038] rounded-[3px] p-5 sm:p-6">
         <div className="flex items-start gap-3">
           <CircleHelp className="w-6 h-6 text-[#D9A441] shrink-0 mt-0.5" />
-          <div>
-            <h1 className="font-display text-2xl font-bold uppercase tracking-wide">Help &amp; How to Play</h1>
+          <div className="flex-1">
+            <div className="flex justify-between items-start gap-3">
+              <h1 id="help-title" className="font-display text-2xl font-bold uppercase tracking-wide">Help &amp; How to Play</h1>
+              <button type="button" onClick={onClose} aria-label="Close help" title="Close help" className="cmd-btn px-2 py-1 text-[#E5E7EB]"><X className="w-4 h-4" /></button>
+            </div>
             <p className="text-sm text-[#9CA3AF] mt-2 max-w-3xl leading-relaxed">
               Sietch Command is a live Arrakis colony operations simulation. Guide harvesters to spice, protect water reserves, react to worm threats, and review suspicious ledger activity. There is no fixed win screen or final tick: a run continues until you pause or reset it. Use the dashboards to judge how well the colony is balancing extraction, safety, and survival.
             </p>
@@ -66,6 +70,7 @@ export default function Help() {
           <li>Use Strategy Lab to compare outcomes, then reset to begin another run.</li>
         </ol>
       </section>
+      </div>
     </div>
   );
 }

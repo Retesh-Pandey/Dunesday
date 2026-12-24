@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
-import { Eye, Layers, MapPin, Navigation } from 'lucide-react';
+import { CircleHelp, Eye, Layers, MapPin, Navigation } from 'lucide-react';
 import { HarvesterState, SectorCell, SimulationState } from '../types/simulation';
+import Help from '../pages/Help';
 
 interface DesertMapProps {
   state: SimulationState;
@@ -29,6 +30,7 @@ export default function DesertMap({ state }: DesertMapProps) {
   const [showRoutes, setShowRoutes] = useState(true);
   const [selectedHarvesterId, setSelectedHarvesterId] = useState<string>('H-02');
   const [selectedSectorId, setSelectedSectorId] = useState<string | null>(null);
+  const [showHelp, setShowHelp] = useState(false);
 
   const width = state.grid_cols * CELL;
   const height = state.grid_rows * CELL;
@@ -57,6 +59,16 @@ export default function DesertMap({ state }: DesertMapProps) {
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
+            onClick={() => setShowHelp(true)}
+            aria-label="Open help and how to play"
+            title="Help & How to Play"
+            className="cmd-btn px-2 py-1 text-[11px] inline-flex items-center gap-1.5 bg-[#0B0E11] text-[#D9A441]"
+          >
+            <CircleHelp className="w-4 h-4" />
+            <span className="sr-only">Help</span>
+          </button>
+          <button
+            type="button"
             onClick={() => setShowHeatmap((v) => !v)}
             aria-pressed={showHeatmap}
             title="Show or hide the risk colors. This does not change simulation decisions or routes."
@@ -81,6 +93,8 @@ export default function DesertMap({ state }: DesertMapProps) {
           </button>
         </div>
       </div>
+
+      {showHelp && <Help onClose={() => setShowHelp(false)} />}
 
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px] font-mono text-[#9CA3AF]" aria-label="Risk heatmap legend">
         <span className="uppercase tracking-wide text-[#E5E7EB]">Risk display {showHeatmap ? 'ON' : 'OFF'}:</span>

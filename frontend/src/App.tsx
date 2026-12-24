@@ -10,7 +10,6 @@ import ResourceManagement from './pages/ResourceManagement';
 import StrategyLab from './pages/StrategyLab';
 import ThreatIntelligence from './pages/ThreatIntelligence';
 import TransactionMonitor from './pages/TransactionMonitor';
-import Help from './pages/Help';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Command Overview' },
@@ -19,7 +18,6 @@ const NAV_ITEMS = [
   { to: '/transactions', label: 'Transaction Monitor' },
   { to: '/strategy', label: 'Strategy Lab' },
   { to: '/decisions', label: 'Decision History' },
-  { to: '/help', label: 'Help & How to Play' },
 ];
 
 export default function App() {
@@ -237,7 +235,6 @@ export default function App() {
               />
               <Route path="/strategy" element={<StrategyLab />} />
               <Route path="/decisions" element={<DecisionHistory state={state} />} />
-              <Route path="/help" element={<Help />} />
             </Routes>
           )}
         </main>
