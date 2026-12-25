@@ -1,8 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { BrowserRouter, NavLink, Route, Routes } from 'react-router-dom';
 import { LogOut, Moon, Pause, Play, RotateCcw, Sun } from 'lucide-react';
 import { useSimulation } from './hooks/useSimulation';
 import LoginScreen from './components/LoginScreen';
+import OpeningIntro from './components/OpeningIntro';
 import { api } from './services/api';
 import CommandOverview from './pages/CommandOverview';
 import DecisionHistory from './pages/DecisionHistory';
@@ -23,6 +24,7 @@ const NAV_ITEMS = [
 export default function App() {
   const [sessionUser, setSessionUser] = useState<string | null>(null);
   const [authReady, setAuthReady] = useState(false);
+  const [introComplete, setIntroComplete] = useState(false);
   const [googleClientId, setGoogleClientId] = useState('');
   const [theme, setTheme] = useState<'dark' | 'light'>(() =>
     localStorage.getItem('sietch.theme.v2') === 'dark' ? 'dark' : 'light',
@@ -106,6 +108,7 @@ export default function App() {
     setSessionUser(null);
   };
   const toggleTheme = () => setTheme((current) => current === 'dark' ? 'light' : 'dark');
+  const finishIntro = useCallback(() => setIntroComplete(true), []);
   const {
     state,
     loading,
@@ -126,7 +129,11 @@ export default function App() {
       {!authReady ? (
         <div className="min-h-screen flex items-center justify-center bg-[#0B0E11] text-[#E5E7EB] font-mono text-sm">Verifying operator session…</div>
       ) : !sessionUser ? (
-        <LoginScreen onLogin={signIn} onRegister={register} onGoogle={signInWithGoogle} onForgot={requestPasswordReset} onReset={resetPassword} googleClientId={googleClientId} theme={theme} onToggleTheme={toggleTheme} />
+        introComplete ? (
+          <LoginScreen onLogin={signIn} onRegister={register} onGoogle={signInWithGoogle} onForgot={requestPasswordReset} onReset={resetPassword} googleClientId={googleClientId} theme={theme} onToggleTheme={toggleTheme} />
+        ) : (
+          <OpeningIntro onComplete={finishIntro} />
+        )
       ) : (
       <div className="min-h-screen desert-texture bg-[#0B0E11] text-[#E5E7EB] flex flex-col">
         {/* Command Header */}
